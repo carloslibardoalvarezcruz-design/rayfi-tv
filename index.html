@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAYFI TV</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:35px;
+ background:#09090c;color:white;
+ font-family:Arial,sans-serif;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:34px;font-weight:900;letter-spacing:5px}
+.logo span{color:#e50932}
+.clock{color:#aaa;font-size:18px}
+.hero{
+ margin:35px 0;padding:45px;
+ border-radius:24px;
+ background:linear-gradient(110deg,#641021,#171116 75%);
+ border:1px solid #a52b43;
+}
+.hero small{color:#ff7189;letter-spacing:4px}
+.hero h1{font-size:clamp(35px,5vw,65px);margin:18px 0}
+.hero h1 span{color:#f02b4b}
+.hero p{color:#ddd;font-size:18px}
+h2{font-size:19px;letter-spacing:3px}
+.apps{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.app{
+ min-height:110px;
+ border:1px solid #49313a;
+ border-radius:17px;
+ background:#1b171d;
+ color:white;
+ font-size:19px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.app:focus,.app:hover{
+ outline:3px solid #ed2447;
+ background:#521323;
+ transform:scale(1.03);
+}
+.app b{display:block;font-size:30px;margin-bottom:10px;color:#ff526e}
+.info{
+ margin-top:25px;padding:22px;
+ background:#17141a;border-radius:17px;
+ border-left:4px solid #e50932;
+ color:#ccc;min-height:80px;
+}
+footer{margin-top:30px;color:#777;font-size:11px;letter-spacing:2px}
+button{font-family:inherit}
+@media(max-width:600px){
+ body{padding:18px}
+ .hero{padding:25px}
+ .apps{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">RAYFI<span> TV</span></div>
+ <div class="clock" id="clock">00:00</div>
+</header>
+
+<section class="hero">
+ <small>RAYFI TECH SOLUTIONS PRESENTA</small>
+ <h1>Tu entretenimiento.<br><span>A tu manera.</span></h1>
+ <p>Bienvenido a una nueva experiencia multimedia.</p>
+</section>
+
+<h2>APLICACIONES</h2>
+<section class="apps">
+ <button class="app" onclick="show('YouTube')"><b>▶</b>YouTube</button>
+ <button class="app" onclick="show('Netflix')"><b>N</b>Netflix</button>
+ <button class="app" onclick="show('Disney+')"><b>✦</b>Disney+</button>
+ <button class="app" onclick="show('Max')"><b>M</b>Max</button>
+ <button class="app" onclick="show('Spotify')"><b>♫</b>Spotify</button>
+ <button class="app" onclick="show('Multimedia')"><b>▣</b>Multimedia</button>
+</section>
+
+<div class="info" id="info">
+ Selecciona una aplicación para explorar RAYFI TV.
+</div>
+
+<footer>RAYFI TECH SOLUTIONS · RED EDITION · VERSION 1.0</footer>
+
+<script>
+function show(name){
+ document.getElementById('info').innerText=
+ name+' | Acceso seleccionado en RAYFI TV.';
+}
+function time(){
+ document.getElementById('clock').innerText=
+ new Date().toLocaleTimeString('es-CO',{
+ hour:'2-digit',minute:'2-digit'
+ });
+}
+time();
+setInterval(time,10000);
+</script>
+</body>
+</html>
